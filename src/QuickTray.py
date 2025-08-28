@@ -9,14 +9,12 @@ TIME 2025/3/10 10:14
 import os.path
 import sys
 
-import pyperclip
 from PySide6.QtCore import QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 from Extend.string_data import Data, getLanguage
 from Extend.searchbox import SearchBox
-from Extend.beautifulSentence import BeautifulSentence
 from Extend.config_json import read_config_json
 from Extend.otherFunc import single_instance
 from Extend.tray import Tray
@@ -45,16 +43,8 @@ if __name__ == '__main__':
     )
     # 搜索框
     searchBox = SearchBox()
-    # 左上角句子
-    TextLabel = BeautifulSentence(lines_file)
-    TextLabel.show()
+
     ### 链接动作
-    # 更新标签
-    tray.action_updateText.triggered.connect(lambda: TextLabel.textGetSet())
-    # 复制文本
-    tray.action_copyText.triggered.connect(lambda: pyperclip.copy(TextLabel.text()))
-    # 编辑内容
-    tray.action_editText.triggered.connect(lambda: tray.openTarget(lines_file))
     # 搜索框
     tray.action_search.triggered.connect(lambda: searchBox.show())
 
@@ -63,12 +53,8 @@ if __name__ == '__main__':
     time1.timeout.connect(tray.td_autorun)
     time1.setSingleShot(True)  # 单次触发
 
-    time2 = QTimer()
-    time2.timeout.connect(lambda: TextLabel.textGetSet())
     if not isTest:
         time1.start(3000)  # 3s
-        TextLabel.textGetSet()  # 手动调用
-        time2.start(300000)  # 5min
         # 占用端口以识别单个实例
         lock_socket = single_instance(appConfig.get("port"), tray)
     sys.exit(app.exec())

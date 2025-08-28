@@ -13,8 +13,8 @@ import random
 from PySide6 import QtGui
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QHBoxLayout, QWidget, QSizePolicy
-from .string_data import Data
-from .otherFunc import get_screen_info
+from src.Extend.string_data import Data
+from src.Extend.otherFunc import get_screen_info
 
 
 class BeautifulSentence(QWidget):

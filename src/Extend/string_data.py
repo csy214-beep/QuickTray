@@ -29,7 +29,7 @@ class Data:
     string_off = "off"
     asset_folder = os.path.join(current_dir, "assets")
     image_folder = os.path.join(asset_folder, "image")
-    
+
     picture_windows = os.path.join(image_folder, "windows.png")
     picture_preferences_other = os.path.join(image_folder, "preferences-other.ico")
     picture_power_off = os.path.join(image_folder, "power-off.svg")
@@ -57,9 +57,6 @@ class Data:
 @dataclass
 class LanguageFormat:
     string_quit: str = "Quit"
-    string_text: str = "Text"
-    string_copy: str = "Copy"
-    string_edit: str = "Edit"
     string_search: str = "Search"
 
     string_about: str = "About"
@@ -102,9 +99,6 @@ Language_EN = LanguageFormat()
 
 Language_ZH = LanguageFormat(
     string_quit="退出",
-    string_text="美句",
-    string_copy="复制",
-    string_edit="编辑",
     string_search="搜索",
 
     string_about="关于",

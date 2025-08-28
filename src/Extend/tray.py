@@ -56,11 +56,6 @@ class Tray(QSystemTrayIcon):
         self.menu_about = QMenu()
         self.action_update = QAction(parent=self.menu_about)
         self.action_website = QAction(parent=self.menu_about)
-        # 文字标签菜单
-        self.menu_text = QMenu()
-        self.action_updateText = QAction(parent=self.menu_text)
-        self.action_copyText = QAction(self.menu_text)
-        self.action_editText = QAction(self.menu_text)
         # 加入搜索动作
         self.action_search = QAction()
 
@@ -127,10 +122,6 @@ class Tray(QSystemTrayIcon):
         self.menu_about.setTitle(self.language.string_about)
         self.action_update.setText(self.language.string_c_update)
         self.action_website.setText(self.language.string_github)
-        self.menu_text.setTitle(self.language.string_text)
-        self.action_updateText.setText(self.language.string_update)
-        self.action_copyText.setText(self.language.string_copy)
-        self.action_editText.setText(self.language.string_edit)
         self.action_search.setText(self.language.string_search)
         for k, v in self.childMenus.items():
             v.setTitle(self.language.children_menu.get(k))
@@ -171,8 +162,6 @@ class Tray(QSystemTrayIcon):
         self.action_update.setIcon(QIcon(Data.picture_circle_exclamation))
         self.action_website.setIcon(QIcon(Data.picture_github))
         # ---------
-        # 文字标签菜单
-        self.menu_text.setIcon(QIcon(Data.picture_heading))
         # 加入搜索动作
         self.action_search.setParent(menu)
         self.action_search.setIcon(QIcon(Data.picture_search))
@@ -183,7 +172,6 @@ class Tray(QSystemTrayIcon):
             self.action_setting1, self.self_start])
         self.menu_setting.addMenu(self.change_language)
         self.menu_about.addActions([self.action_website, self.action_update])
-        self.menu_text.addActions([self.action_updateText, self.action_copyText, self.action_editText])
         menu.addAction(self.action_search)
         menu.addSeparator()
         # ---------
@@ -196,7 +184,7 @@ class Tray(QSystemTrayIcon):
         # 添加设置菜单
         menu.addMenu(self.menu_setting)
         # 添加文字标签菜单
-        menu.addMenu(self.menu_text)
+        # menu.addMenu(self.menu_text)
         # 添加关于菜单
         menu.addMenu(self.menu_about)
         # 添加基本动作

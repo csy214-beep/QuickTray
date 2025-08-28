@@ -1,0 +1,10 @@
+{
+    "tip": "Quick Tray",
+    "version": "ver1.12.2-dev",
+    "logo": "D:\\repos\\QuickTray\\src\\assets\\image\\luabackend.ico",
+    "useCount": 2,
+    "port": 20082,
+    "autorun": true,
+    "language": "en",
+    "hourAlarm": false
+}
